@@ -30,3 +30,7 @@
 ^jarl\.toml$
 ^\.Rprofile$
 ^NEWS\.md$
+^tasks$
+^CLAUDE\.md$
+^wiki$
+^knowledge$
