@@ -261,7 +261,7 @@ fit
 #>   coefficients: time-varying; A_t: time-varying; volatility: stochastic
 #>   1000 retained draws, 200 stored paths
 round(unname(t_fit["elapsed"]) / 4, 1)   # seconds per fit
-#> [1] 3
+#> [1] 2.6
 ```
 
 ``` r
@@ -814,11 +814,11 @@ built this vignette:
 t_long <- system.time(tvpvar(yt, p = 2, ndraw = 10000, nburn = 2000))[["elapsed"]]
 c(seconds = t_long, ms_per_sweep = 1000 * t_long / 12000)
 #>      seconds ms_per_sweep 
-#>    24.109000     2.009083
+#>    20.222000     1.685167
 ```
 
 The cost is linear in $`T`$ and increases quickly with the state
-dimension $`K(Kp+1)`$: with $`p=4`$ (\$n_eta=39\$) it is several times
+dimension $`K(Kp+1)`$: with $`p=4`$ (\$n\_eta=39\$) it is several times
 larger. Keep $`p`$ small (2 for quarterly data is standard in this
 literature) and the number of variables at 3-4; larger TVP-VARs need
 dimension reduction or shrinkage that this implementation does not

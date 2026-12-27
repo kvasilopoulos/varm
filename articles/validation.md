@@ -104,14 +104,14 @@ if (have("vars")) {
 #> # A tibble: 8 × 2
 #>   quantity                           max_abs_diff
 #>   <chr>                              <chr>       
-#> 1 coefficients B                     3.9e-13     
-#> 2 residual covariance                2.2e-16     
-#> 3 log-likelihood                     0.0e+00     
-#> 4 information criteria (AIC, HQ, SC) 2.7e-15     
-#> 5 root moduli (companion)            3.8e-13     
-#> 6 Cholesky IRF, h = 0..12            6.1e-13     
-#> 7 FEVD, h = 0..12                    5.8e-13     
-#> 8 point forecast, h = 1..8           7.1e-12     
+#> 1 coefficients B                     2.9e-13     
+#> 2 residual covariance                1.1e-16     
+#> 3 log-likelihood                     5.7e-14     
+#> 4 information criteria (AIC, HQ, SC) 3.6e-15     
+#> 5 root moduli (companion)            2.1e-13     
+#> 6 Cholesky IRF, h = 0..12            2.2e-13     
+#> 7 FEVD, h = 0..12                    3.3e-13     
+#> 8 point forecast, h = 1..8           2.3e-12     
 #> lag order chosen (AIC, HQ, SC, FPE): varm 6 2 2 6 | vars 6 2 2 6
 ```
 
@@ -128,7 +128,7 @@ if (have("vars")) {
   P <- irf(varm(Y[, 1:2], p = 2), id = id_longrun(), horizon = 0, ci = "none")$estimate[, , 1]
   cat("max | |P_varm| - |P_vars| | =", sci(max(abs(abs(unname(P)) - abs(unname(bq$B))))), "(columns match up to sign)\n")
 }
-#> max | |P_varm| - |P_vars| | = 1.7e-13 (columns match up to sign)
+#> max | |P_varm| - |P_vars| | = 5.4e-14 (columns match up to sign)
 ```
 
 ### 2.3 Local projections against `lm` + `sandwich`
@@ -168,9 +168,9 @@ if (have("sandwich")) {
 #> # A tibble: 3 × 3
 #>   quantity       max_abs_diff horizons             
 #>   <chr>          <chr>        <chr>                
-#> 1 LP coefficient 7.3e-14      0..6, all 3 responses
-#> 2 Newey-West se  2.7e-13      0..6, all 3 responses
-#> 3 HC1 se         2.9e-13      0..6, all 3 responses
+#> 1 LP coefficient 1.2e-13      0..6, all 3 responses
+#> 2 Newey-West se  1.2e-13      0..6, all 3 responses
+#> 3 HC1 se         1.7e-13      0..6, all 3 responses
 ```
 
 ### 2.4 State-dependent LP against `lpirfs::lp_nl`
@@ -199,8 +199,8 @@ if (have("lpirfs")) {
   apply(d, 1:2, sci)
 }
 #>      shock 1   shock 2   shock 3  
-#> high "1.5e-13" "2.4e-13" "2.6e-13"
-#> low  "2.2e-13" "3.1e-13" "4.0e-13"
+#> high "1.7e-13" "2.8e-13" "2.0e-13"
+#> low  "2.2e-13" "3.7e-13" "2.6e-13"
 ```
 
 ### 2.5 Hierarchical Bayesian VAR: log posterior against `BVAR`
@@ -232,7 +232,7 @@ if (have("BVAR")) {
   cat(sprintf("log posterior: BVAR %.10f  varm %.10f  |diff| = %s (relative %s)\n",
               bv$optim$value, v, sci(abs(v - bv$optim$value)), sci(abs(v - bv$optim$value) / abs(v))))
 }
-#> log posterior: BVAR -403.7381334206  varm -403.7381334206  |diff| = 1.0e-12 (relative 2.5e-15)
+#> log posterior: BVAR -403.7381334206  varm -403.7381334206  |diff| = 8.0e-13 (relative 2.0e-15)
 ```
 
 ### 2.6 Draw-based IRFs: consistency of the three uncertainty engines
@@ -765,13 +765,13 @@ about.
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -786,25 +786,25 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] ggplot2_4.0.3 varm_0.1.0   
+#> [1] ggplot2_4.0.5 varm_0.1.0   
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] sandwich_3.1-3     sass_0.4.10        utf8_1.2.6         generics_0.1.4    
-#>  [5] lattice_0.22-9     digest_0.6.39      magrittr_2.0.5     evaluate_1.0.5    
-#>  [9] grid_4.6.1         RColorBrewer_1.1-3 iterators_1.0.14   mvtnorm_1.4-2     
-#> [13] fastmap_1.2.0      doParallel_1.0.17  foreach_1.5.2      jsonlite_2.0.0    
+#>  [1] sandwich_3.1-3     sass_0.5.0         utf8_1.2.6         generics_0.1.4    
+#>  [5] lattice_0.23-1     digest_0.6.39      magrittr_2.0.5     evaluate_1.0.5    
+#>  [9] grid_4.6.2         RColorBrewer_1.1-3 iterators_1.0.14   mvtnorm_1.5-0     
+#> [13] fastmap_1.2.0      doParallel_1.0.17  foreach_1.5.2      jsonlite_2.1.0    
 #> [17] Formula_1.2-6      plm_2.6-7          gridExtra_2.3.1    BVAR_1.0.5        
-#> [21] scales_1.4.0       codetools_0.2-20   textshaping_1.0.5  jquerylib_0.1.4   
+#> [21] scales_1.4.0       codetools_0.2-20   textshaping_1.1.0  jquerylib_0.1.4   
 #> [25] Rdpack_2.6.6       cli_3.6.6          rlang_1.3.0        rbibutils_2.4.1   
 #> [29] miscTools_0.6-30   withr_3.0.3        cachem_1.1.0       yaml_2.3.12       
-#> [33] otel_0.2.0         parallel_4.6.1     tools_4.6.1        bdsmatrix_1.3-7   
-#> [37] dplyr_1.2.1        maxLik_1.6-10      vctrs_0.7.3        R6_2.6.1          
+#> [33] otel_0.3.0         parallel_4.6.2     tools_4.6.2        bdsmatrix_1.3-7   
+#> [37] dplyr_1.2.1        maxLik_1.6-10      vctrs_0.7.4        R6_2.6.1          
 #> [41] strucchange_1.6-0  zoo_1.9-1          lifecycle_1.0.5    fs_2.1.0          
-#> [45] MASS_7.3-65        ragg_1.5.2         pkgconfig_2.0.3    urca_1.3-4        
+#> [45] MASS_7.3-66        ragg_1.6.0         pkgconfig_2.0.3    urca_1.3-4        
 #> [49] desc_1.4.3         pkgdown_2.2.1      pillar_1.11.1      bslib_0.12.0      
 #> [53] gtable_0.3.6       glue_1.8.1         vars_1.6-1         Rcpp_1.1.2        
-#> [57] collapse_2.1.8     systemfonts_1.3.2  xfun_0.61          tibble_3.3.1      
-#> [61] lmtest_0.9-40      tidyselect_1.2.1   knitr_1.52         farver_2.1.2      
-#> [65] htmltools_0.5.9    nlme_3.1-169       labeling_0.4.3     rmarkdown_2.32    
-#> [69] lpirfs_0.2.5       compiler_4.6.1     S7_0.2.2
+#> [57] collapse_2.1.9     systemfonts_1.3.6  xfun_0.64          tibble_3.3.1      
+#> [61] lmtest_0.9-40      tidyselect_1.2.1   knitr_1.53         farver_2.1.2      
+#> [65] htmltools_0.5.9    nlme_3.1-171       labeling_0.4.3     rmarkdown_2.33    
+#> [69] lpirfs_0.2.6       compiler_4.6.2     S7_1.0.1
 ```
