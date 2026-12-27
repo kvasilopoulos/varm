@@ -1650,17 +1650,17 @@ on the real data:</p>
 <span>  `triangular + SV (2000 sweeps)`                <span class="op">=</span> <span class="fu">tm</span><span class="op">(</span><span class="fu"><a href="../reference/bvarm.html">bvarm</a></span><span class="op">(</span><span class="va">y</span>, <span class="fl">4</span>, <span class="fu"><a href="../reference/prior_triangular.html">prior_triangular</a></span><span class="op">(</span><span class="st">"minnesota"</span><span class="op">)</span>, ndraw <span class="op">=</span> <span class="fl">1500</span>, nburn <span class="op">=</span> <span class="fl">500</span>, sv <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">tab</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       NIW, fixed hyperparameters (5000 draws) </span></span>
-<span><span class="co">#&gt;                                          0.03 </span></span>
+<span><span class="co">#&gt;                                          0.02 </span></span>
 <span><span class="co">#&gt; NIW, hierarchical (3000 draws + 1000 burn-in) </span></span>
-<span><span class="co">#&gt;                                          0.34 </span></span>
+<span><span class="co">#&gt;                                          0.18 </span></span>
 <span><span class="co">#&gt;            triangular Minnesota (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.10 </span></span>
+<span><span class="co">#&gt;                                          0.05 </span></span>
 <span><span class="co">#&gt;                 triangular SSVS (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.10 </span></span>
+<span><span class="co">#&gt;                                          0.05 </span></span>
 <span><span class="co">#&gt;            triangular horseshoe (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.11 </span></span>
+<span><span class="co">#&gt;                                          0.06 </span></span>
 <span><span class="co">#&gt;                 triangular + SV (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.40</span></span></code></pre></div>
+<span><span class="co">#&gt;                                          0.25</span></span></code></pre></div>
 <p>How the cost scales with the number of variables is measured by the
 package’s benchmark script (<code>validation/bayes.R</code>, section
 <code>s8</code>): simulated stationary VAR data,
@@ -1857,7 +1857,7 @@ tests the samplers.</p>
 <span><span class="co">#&gt; BVAR   0 0.034 0.07 0.046</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>`varm seconds` <span class="op">=</span> <span class="va">t_v</span>, `BVAR seconds` <span class="op">=</span> <span class="va">t_b</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; varm seconds BVAR seconds </span></span>
-<span><span class="co">#&gt;         0.22         0.98</span></span></code></pre></div>
+<span><span class="co">#&gt;         0.11         0.63</span></span></code></pre></div>
 <p>What to take from this comparison. (i) With the same prior inputs the
 two implementations compute the same marginal likelihood, and the same
 posterior for the hyperparameters (up to Monte Carlo error) and IRFs.
