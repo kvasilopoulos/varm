@@ -1652,15 +1652,15 @@ on the real data:</p>
 <span><span class="co">#&gt;       NIW, fixed hyperparameters (5000 draws) </span></span>
 <span><span class="co">#&gt;                                          0.02 </span></span>
 <span><span class="co">#&gt; NIW, hierarchical (3000 draws + 1000 burn-in) </span></span>
-<span><span class="co">#&gt;                                          0.18 </span></span>
+<span><span class="co">#&gt;                                          0.21 </span></span>
 <span><span class="co">#&gt;            triangular Minnesota (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.05 </span></span>
-<span><span class="co">#&gt;                 triangular SSVS (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.05 </span></span>
-<span><span class="co">#&gt;            triangular horseshoe (2000 sweeps) </span></span>
 <span><span class="co">#&gt;                                          0.06 </span></span>
+<span><span class="co">#&gt;                 triangular SSVS (2000 sweeps) </span></span>
+<span><span class="co">#&gt;                                          0.06 </span></span>
+<span><span class="co">#&gt;            triangular horseshoe (2000 sweeps) </span></span>
+<span><span class="co">#&gt;                                          0.07 </span></span>
 <span><span class="co">#&gt;                 triangular + SV (2000 sweeps) </span></span>
-<span><span class="co">#&gt;                                          0.25</span></span></code></pre></div>
+<span><span class="co">#&gt;                                          0.29</span></span></code></pre></div>
 <p>How the cost scales with the number of variables is measured by the
 package’s benchmark script (<code>validation/bayes.R</code>, section
 <code>s8</code>): simulated stationary VAR data,
@@ -1857,7 +1857,7 @@ tests the samplers.</p>
 <span><span class="co">#&gt; BVAR   0 0.034 0.07 0.046</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>`varm seconds` <span class="op">=</span> <span class="va">t_v</span>, `BVAR seconds` <span class="op">=</span> <span class="va">t_b</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; varm seconds BVAR seconds </span></span>
-<span><span class="co">#&gt;         0.11         0.63</span></span></code></pre></div>
+<span><span class="co">#&gt;         0.13         0.76</span></span></code></pre></div>
 <p>What to take from this comparison. (i) With the same prior inputs the
 two implementations compute the same marginal likelihood, and the same
 posterior for the hyperparameters (up to Monte Carlo error) and IRFs.

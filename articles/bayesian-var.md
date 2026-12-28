@@ -1211,15 +1211,15 @@ round(tab, 2)
 #>       NIW, fixed hyperparameters (5000 draws) 
 #>                                          0.02 
 #> NIW, hierarchical (3000 draws + 1000 burn-in) 
-#>                                          0.18 
+#>                                          0.21 
 #>            triangular Minnesota (2000 sweeps) 
-#>                                          0.05 
-#>                 triangular SSVS (2000 sweeps) 
-#>                                          0.05 
-#>            triangular horseshoe (2000 sweeps) 
 #>                                          0.06 
+#>                 triangular SSVS (2000 sweeps) 
+#>                                          0.06 
+#>            triangular horseshoe (2000 sweeps) 
+#>                                          0.07 
 #>                 triangular + SV (2000 sweeps) 
-#>                                          0.25
+#>                                          0.29
 ```
 
 How the cost scales with the number of variables is measured by the
@@ -1346,7 +1346,7 @@ round(cmp, 3)                                            # same Cholesky orderin
 #> BVAR   0 0.034 0.07 0.046
 round(c(`varm seconds` = t_v, `BVAR seconds` = t_b), 2)
 #> varm seconds BVAR seconds 
-#>         0.11         0.63
+#>         0.13         0.76
 ```
 
 What to take from this comparison. (i) With the same prior inputs the

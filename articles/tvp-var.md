@@ -261,7 +261,7 @@ fit
 #>   coefficients: time-varying; A_t: time-varying; volatility: stochastic
 #>   1000 retained draws, 200 stored paths
 round(unname(t_fit["elapsed"]) / 4, 1)   # seconds per fit
-#> [1] 1.3
+#> [1] 1.5
 ```
 
 ``` r
@@ -814,7 +814,7 @@ built this vignette:
 t_long <- system.time(tvpvar(yt, p = 2, ndraw = 10000, nburn = 2000))[["elapsed"]]
 c(seconds = t_long, ms_per_sweep = 1000 * t_long / 12000)
 #>      seconds ms_per_sweep 
-#>   10.7020000    0.8918333
+#>     12.48300      1.04025
 ```
 
 The cost is linear in $`T`$ and increases quickly with the state

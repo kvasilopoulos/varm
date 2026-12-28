@@ -38,12 +38,12 @@ normalise_to(rate, rate, size = 2)
 #> $shock
 #> <quosure>
 #> expr: ^rate
-#> env:  0x55f566ba9cd8
+#> env:  0x562170da8388
 #> 
 #> $variable
 #> <quosure>
 #> expr: ^rate
-#> env:  0x55f566ba9cd8
+#> env:  0x562170da8388
 #> 
 #> $size
 #> [1] 2
